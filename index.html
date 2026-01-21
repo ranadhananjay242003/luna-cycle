@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="A beautiful, calm, and emotionally soothing period tracker designed with love and care">
+    <title>Luna Cycle - Your Wellness Companion</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- PWA -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#f5e6f0">
+    <link rel="apple-touch-icon" href="icon-192.png">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Email Service (EmailJS) -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="moon-loader"></div>
+            <p class="loading-text">Taking care of you...</p>
+        </div>
+    </div>
+
+    <!-- Auth Screen -->
+    <div id="auth-screen" class="auth-screen hidden">
+        <div class="auth-container">
+            <div class="auth-header">
+                <div class="moon-icon">🌙</div>
+                <h1>Luna Cycle</h1>
+                <p class="subtitle">Your safe, personal wellness space</p>
+            </div>
+
+            <div id="auth-form" class="auth-form">
+                <div class="input-group">
+                    <label for="pin-input">Enter your 4-digit PIN</label>
+                    <input type="password" id="pin-input" maxlength="4" pattern="[0-9]*" inputmode="numeric"
+                        placeholder="••••">
+                </div>
+                <button id="auth-submit" class="btn-primary">Enter</button>
+                <p class="auth-hint">First time? Create a PIN to protect your privacy</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" class="app hidden">
+        <!-- Navigation -->
+        <nav class="nav">
+            <div class="nav-container">
+                <div class="nav-brand">
+                    <span class="moon-phase" id="moon-phase">🌙</span>
+                    <span class="brand-name">Luna Cycle</span>
+                </div>
+                <div class="nav-actions">
+                    <button id="music-toggle" class="icon-btn" title="Toggle calm music">
+                        <span id="music-icon">🎵</span>
+                    </button>
+                    <button id="settings-btn" class="icon-btn" title="Settings">
+                        <span>⚙️</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Daily Check-in Card -->
+            <section class="check-in-card">
+                <div class="card">
+                    <h2 class="card-title">How are you feeling today?</h2>
+                    <div class="mood-selector">
+                        <button class="mood-btn" data-mood="happy">😊<span>Happy</span></button>
+                        <button class="mood-btn" data-mood="calm">😌<span>Calm</span></button>
+                        <button class="mood-btn" data-mood="tired">😴<span>Tired</span></button>
+                        <button class="mood-btn" data-mood="low">😔<span>Low</span></button>
+                        <button class="mood-btn" data-mood="anxious">😰<span>Anxious</span></button>
+                    </div>
+                    <div id="affirmation" class="affirmation"></div>
+                    <div id="mood-special-feature" class="mood-special-feature hidden"></div>
+                </div>
+            </section>
+
+            <!-- Cycle Overview -->
+            <section class="cycle-overview">
+                <div class="card">
+                    <div class="cycle-header">
+                        <h2 class="card-title">Your Cycle</h2>
+                        <button id="log-period-btn" class="btn-secondary">Log Period</button>
+                    </div>
+
+                    <div id="cycle-status" class="cycle-status">
+                        <div class="cycle-circle">
+                            <div class="cycle-day" id="cycle-day">--</div>
+                            <div class="cycle-label">Days Left</div>
+                        </div>
+                        <div class="cycle-info">
+                            <div class="info-item">
+                                <span class="info-label">Last Period</span>
+                                <span class="info-value" id="last-period">--</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Est. Next Period</span>
+                                <span class="info-value" id="next-period">--</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Ovulation</span>
+                                <span class="info-value" id="ovulation-date">--</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label">Current Phase</span>
+                                <span class="info-value" id="current-phase">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Calendar View -->
+            <section class="calendar-section">
+                <div class="card">
+                    <h2 class="card-title">Calendar</h2>
+                    <div id="calendar" class="calendar"></div>
+                </div>
+            </section>
+
+
+
+
+
+            <!-- baatu kro (formerly Journal) -->
+            <section class="journal-section">
+                <div class="card">
+                    <h2 class="card-title">💬 baatu kro</h2>
+                    <div class="suggestion-list" style="margin-bottom: 15px;">
+                        <div class="suggestion-chip message-pill"
+                            onclick="document.getElementById('journal-entry').value='maggi dilao'">🍜 maggi dilao</div>
+                        <div class="suggestion-chip message-pill"
+                            onclick="document.getElementById('journal-entry').value='bhoookiiii'">🤤 bhoookiiii</div>
+                        <div class="suggestion-chip message-pill"
+                            onclick="document.getElementById('journal-entry').value='Gande daddu'">😤 Gande daddu</div>
+                    </div>
+                    <textarea id="journal-entry" class="journal-textarea"
+                        placeholder="Dil ki baat yahan likho..."></textarea>
+                    <button id="save-journal" class="btn-primary">Bhejo 💌</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-view="home">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-label">Home</span>
+            </button>
+            <button class="nav-item" data-view="calendar">
+                <span class="nav-icon">📅</span>
+                <span class="nav-label">Calendar</span>
+            </button>
+            <button class="nav-item" data-view="insights">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">Insights</span>
+            </button>
+            <button class="nav-item" data-view="journal">
+                <span class="nav-icon">💬</span>
+                <span class="nav-label">baatu kro</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Modals -->
+    <div id="period-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Log Your Period</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label for="period-start">Start Date</label>
+                    <input type="date" id="period-start">
+                </div>
+                <div class="input-group">
+                    <label for="period-end">End Date (optional)</label>
+                    <input type="date" id="period-end">
+                </div>
+                <div class="input-group">
+                    <label for="flow-intensity">Flow Intensity</label>
+                    <select id="flow-intensity">
+                        <option value="light">Light</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="heavy">Heavy</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="save-period" class="btn-primary">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="settings-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Settings</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-item">
+                    <label for="cycle-length">Average Cycle Length (days)</label>
+                    <input type="number" id="cycle-length" value="28" min="21" max="35">
+                </div>
+                <div class="setting-item">
+                    <label for="period-length">Average Period Length (days)</label>
+                    <input type="number" id="period-length" value="5" min="3" max="7">
+                </div>
+                <div class="setting-item">
+                    <label>
+                        <input type="checkbox" id="notifications-toggle">
+                        Enable gentle reminders
+                    </label>
+                </div>
+                <div class="setting-item">
+                    <button id="change-pin" class="btn-secondary">Change PIN</button>
+                </div>
+                <div class="setting-item">
+                    <button id="export-data" class="btn-secondary">Export Data</button>
+                </div>
+                <div class="setting-item danger">
+                    <button id="clear-data" class="btn-danger">Clear All Data</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Background Music -->
+    <audio id="background-music" loop>
+        <source src="calm-music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+</body>
+
+</html>

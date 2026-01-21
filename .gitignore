@@ -1,0 +1,8 @@
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Optional build files
+dist/
+build/
+node_modules/
